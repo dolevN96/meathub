@@ -2,16 +2,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap');
 
 :root {
-  /* Colors */
-  --primary: #C94B2B;
-  --primary-dark: #9E3B21;
-  --secondary: #1C1108;
-  --accent: #E8B84B;
-  --bg: #FAF5EE;
-  --bg-dark: #EDE3D6;
-  --text: #1C1108;
-  --text-soft: #7A5A48;
-  --border: #E8DDD0;
+  /* Colors — Ember & Gold palette */
+  --primary: #C94B2B;       /* ember red */
+  --primary-dark: #9E3B21;  /* ember dark */
+  --secondary: #1C1108;     /* charcoal */
+  --accent: #E8B84B;        /* warm gold */
+  --accent-light: #F5D98A;  /* gold hover */
+  --bg: #FAF5EE;            /* warm cream */
+  --bg-dark: #EDE3D6;       /* cream dark */
+  --text: #1C1108;          /* charcoal text */
+  --text-soft: #7A5A48;     /* muted brown */
+  --border: #E8DDD0;        /* warm border */
   --success: #2D6A3E;
   --error: #C0392B;
   --white: #FFFFFF;
@@ -38,16 +39,27 @@
   --r-pill: 999px;
 
   /* Shadows */
-  --shadow-card: 0 2px 12px rgba(42, 21, 24, 0.08);
-  --shadow-btn: 0 4px 16px rgba(107, 26, 42, 0.3);
-  --shadow-lg: 0 8px 32px rgba(42, 21, 24, 0.12);
+  --shadow-card: 0 2px 12px rgba(28, 17, 8, 0.08);
+  --shadow-btn: 0 4px 20px rgba(201, 75, 43, 0.35);
+  --shadow-lg: 0 8px 32px rgba(28, 17, 8, 0.12);
+
+  /* Transitions */
+  --transition: all 0.18s ease;
+  --transition-fast: all 0.12s ease;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { font-family: var(--font); background: var(--bg); color: var(--text); direction: rtl; }
 
-body { min-height: 100vh; overflow-x: hidden; }
+body { min-height: 100vh; overflow-x: hidden; line-height: 1.6; }
+
+button, a, [role="button"] { cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
