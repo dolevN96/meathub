@@ -1,0 +1,100 @@
+﻿/* MeatHub Design Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  /* Colors */
+  --primary: #C94B2B;
+  --primary-dark: #9E3B21;
+  --secondary: #1C1108;
+  --accent: #E8B84B;
+  --bg: #FAF5EE;
+  --bg-dark: #EDE3D6;
+  --text: #1C1108;
+  --text-soft: #7A5A48;
+  --border: #E8DDD0;
+  --success: #2D6A3E;
+  --error: #C0392B;
+  --white: #FFFFFF;
+
+  /* Typography */
+  --font: 'Heebo', 'Assistant', Arial, sans-serif;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-14: 56px;
+
+  /* Border Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(42, 21, 24, 0.08);
+  --shadow-btn: 0 4px 16px rgba(107, 26, 42, 0.3);
+  --shadow-lg: 0 8px 32px rgba(42, 21, 24, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-family: var(--font); background: var(--bg); color: var(--text); direction: rtl; }
+
+body { min-height: 100vh; overflow-x: hidden; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes stripes {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(24px); }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  :root {
+    --sp-4: 12px;
+    --sp-6: 16px;
+  }
+
+  body { font-size: 14px; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  :root {
+    --sp-4: 16px;
+    --sp-6: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --sp-4: 16px;
+    --sp-6: 24px;
+  }
+}

@@ -1,0 +1,1204 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>MeatHub — בשר פרימיום ישר מהיבואן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:'Heebo','Assistant',Arial,sans-serif;background:#FAF5EE;color:#1C1108;direction:rtl}
+body{min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#E8DDD0;border-radius:99px}
+
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+@keyframes stripes{from{background-position:0 0}to{background-position:28px 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.fade-up{animation:fadeUp .22s ease both}
+
+/* ── Responsive layout vars ─────────────────────── */
+:root{
+  --sidebar-w:240px;
+  --topbar-h:64px;
+  --content-max:860px;
+  --primary:#C94B2B;
+  --primary-dark:#9E3B21;
+  --secondary:#1C1108;
+  --accent:#E8B84B;
+  --bg:#FAF5EE;
+  --bg-dark:#EDE3D6;
+  --text:#1C1108;
+  --text-soft:#7A5A48;
+  --border:#E8DDD0;
+  --success:#2D6A3E;
+  --error:#C0392B;
+  --white:#FFFFFF;
+  --font:'Heebo','Assistant',Arial,sans-serif;
+  --r-sm:8px;--r-md:14px;--r-lg:18px;--r-pill:999px;
+  --accent-light:#F5D98A;
+  --shadow-card:0 2px 12px rgba(28,17,8,.08);
+  --shadow-btn:0 4px 20px rgba(201,75,43,.35);
+  --transition:all 0.18s ease;
+}
+
+/* ── Layout shells ───────────────────────────────── */
+.app-root{display:flex;min-height:100vh;background:var(--bg)}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:#fff;border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;right:0;bottom:0;z-index:200;
+  overflow-y:auto;
+}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo-mark{font-weight:900;font-size:20px;color:var(--primary);letter-spacing:1.5px}
+.sidebar-logo-sub{font-size:11px;color:var(--text-soft);margin-top:2px}
+.sidebar-nav{padding:16px 12px;flex:1}
+.sidebar-nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border-radius:12px;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--text-soft);
+  transition:all .15s;border:none;background:none;width:100%;
+  font-family:var(--font);text-align:right;
+}
+.sidebar-nav-item:hover{background:var(--bg);color:var(--text)}
+.sidebar-nav-item.active{background:linear-gradient(135deg,#C94B2B,#9E3B21);color:#fff}
+.sidebar-nav-item.active svg{color:#fff!important}
+.sidebar-footer{padding:16px 12px;border-top:1px solid var(--border)}
+
+/* Topbar (tablet+) */
+.topbar{
+  position:fixed;top:0;right:var(--sidebar-w);left:0;
+  height:var(--topbar-h);background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 28px;
+  z-index:150;gap:16px;
+}
+.topbar-search{
+  flex:1;max-width:420px;height:40px;
+  border-radius:var(--r-pill);border:1px solid var(--border);
+  background:var(--bg);padding:0 44px 0 16px;
+  font-size:14px;font-family:var(--font);color:var(--text);outline:none;
+}
+.topbar-search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.topbar-actions{display:flex;gap:10px;align-items:center;margin-right:auto}
+
+/* Main content area */
+.main-content{
+  margin-right:var(--sidebar-w);
+  padding-top:var(--topbar-h);
+  flex:1;min-height:100vh;overflow-x:hidden;
+}
+.content-inner{max-width:var(--content-max);margin:0 auto;padding:28px 28px 80px}
+
+/* Bottom nav (mobile only) */
+.bottom-nav{display:none}
+
+/* Mobile topbar (no sidebar) */
+.mobile-topbar{display:none}
+
+/* ── Tablet 768–1199 ─────────────────────────────── */
+@media(max-width:1199px){
+  :root{--sidebar-w:68px}
+  .sidebar-logo-sub,.sidebar-nav-item span,.sidebar-footer-text{display:none}
+  .sidebar-logo{padding:20px 0;display:flex;justify-content:center}
+  .sidebar-logo-mark{font-size:14px;writing-mode:vertical-rl;letter-spacing:4px}
+  .sidebar-nav-item{justify-content:center;padding:12px 0}
+  .topbar{right:var(--sidebar-w)}
+  .topbar-search{max-width:280px}
+  .content-inner{padding:20px 20px 80px}
+}
+
+/* ── Mobile <768 ──────────────────────────────────── */
+@media(max-width:767px){
+  .sidebar{display:none}
+  .topbar{display:none}
+  .main-content{margin-right:0;padding-top:0}
+  .content-inner{padding:0 0 80px}
+  .bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:#fff;border-top:1px solid var(--border);z-index:200;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .mobile-topbar{
+    display:flex;align-items:center;padding:14px 16px;
+    background:#fff;border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:50;gap:12px;
+  }
+}
+
+/* ── Desktop 2-col layout for some screens ───────── */
+@media(min-width:1200px){
+  .desktop-2col{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+  .desktop-2col-single{grid-column:1/-1}
+  .catalog-grid{grid-template-columns:repeat(4,1fr)!important}
+  .home-product-grid{grid-template-columns:repeat(3,1fr)!important}
+}
+@media(min-width:768px) and (max-width:1199px){
+  .catalog-grid{grid-template-columns:repeat(3,1fr)!important}
+  .home-product-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+
+/* Page hero for desktop */
+.page-hero{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  border-radius:var(--r-lg);padding:32px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+@media(max-width:767px){.page-hero{border-radius:0;margin-bottom:0}}
+
+/* Card */
+.card{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:20px}
+@media(max-width:767px){.card{border-radius:var(--r-md)}}
+
+/* Section title */
+.section-title{font-weight:800;font-size:17px;color:var(--text);margin-bottom:16px}
+@media(max-width:767px){.section-title{font-size:15px;padding:0 16px}}
+
+/* Util */
+.px-mobile{padding-right:0;padding-left:0}
+@media(max-width:767px){.px-mobile{padding-right:16px;padding-left:16px}}
+
+/* ── UX Improvements ─────────────────────────────── */
+button,a,[role="button"]{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #C94B2B;outline-offset:2px;border-radius:6px}
+.card{transition:box-shadow 0.18s ease,transform 0.18s ease}
+.card:hover{box-shadow:0 6px 24px rgba(28,17,8,.12)}
+.sidebar-nav-item:focus-visible{outline:2px solid #C94B2B;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="src/data/data.js"></script>
+</head>
+<body>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback, useMemo, useRef } = React;
+
+// ─── Breakpoint hook ─────────────────────────────────────────────────────────
+function useBreakpoint() {
+  const [bp, setBp] = useState(() => {
+    const w = window.innerWidth;
+    return w >= 1200 ? 'desktop' : w >= 768 ? 'tablet' : 'mobile';
+  });
+  useEffect(() => {
+    const handler = () => {
+      const w = window.innerWidth;
+      setBp(w >= 1200 ? 'desktop' : w >= 768 ? 'tablet' : 'mobile');
+    };
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+  return bp;
+}
+
+// ─── Icons ───────────────────────────────────────────────────────────────────
+const Icon = ({ name, size=20, color='currentColor', style={} }) => {
+  const p = { width:size, height:size, viewBox:'0 0 24 24', fill:'none', stroke:color, strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', style };
+  const icons = {
+    home:     <svg {...p}><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+    search:   <svg {...p}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+    cart:     <svg {...p}><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.99-1.83L23 6H6"/></svg>,
+    user:     <svg {...p}><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+    group:    <svg {...p}><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>,
+    back:     <svg {...p} strokeWidth={2.5}><polyline points="15 18 9 12 15 6"/></svg>,
+    share:    <svg {...p}><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+    check:    <svg {...p} strokeWidth={2.5}><polyline points="20 6 9 17 4 12"/></svg>,
+    star:     <svg {...p} fill={color} stroke={color} strokeWidth={1}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+    lock:     <svg {...p}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>,
+    plus:     <svg {...p} strokeWidth={2.5}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+    minus:    <svg {...p} strokeWidth={2.5}><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+    map:      <svg {...p}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+    clock:    <svg {...p}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+    filter:   <svg {...p}><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>,
+    chevronD: <svg {...p} strokeWidth={2}><polyline points="6 9 12 15 18 9"/></svg>,
+    chevronL: <svg {...p} strokeWidth={2.5}><polyline points="15 18 9 12 15 6"/></svg>,
+    package:  <svg {...p}><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>,
+    qr:       <svg {...p}><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5" y="5" width="3" height="3" fill={color}/><rect x="16" y="5" width="3" height="3" fill={color}/><rect x="5" y="16" width="3" height="3" fill={color}/><path d="M14 14h3M14 17h1M17 17h3M20 14v3M20 20h-3M17 20v-2"/></svg>,
+    google:   <svg width={size} height={size} viewBox="0 0 24 24" style={style}><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>,
+    trending: <svg {...p}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>,
+    bell:     <svg {...p}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>,
+    settings: <svg {...p}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>,
+  };
+  return icons[name] || null;
+};
+
+// ─── Shared UI ───────────────────────────────────────────────────────────────
+const GradeBadge = ({ grade, size='md' }) => {
+  const s = { sm:{fs:9,px:6,py:3}, md:{fs:11,px:8,py:4}, lg:{fs:13,px:10,py:5} }[size] || {fs:11,px:8,py:4};
+  return <span style={{background:'rgba(42,21,24,.75)',backdropFilter:'blur(4px)',color:'#E8B84B',fontWeight:800,fontSize:s.fs,padding:`${s.py}px ${s.px}px`,borderRadius:6,letterSpacing:'1px',display:'inline-block'}}>GRADE {grade}</span>;
+};
+
+const Btn = ({ children, onClick, disabled, full, size='md', variant='primary', style:s={} }) => {
+  const [hov, setHov] = useState(false);
+  const h = {sm:40,md:52,lg:56}[size];
+  const bg = variant==='primary' ? (disabled?'#DDB8A8':hov?'#9E3B21':'#C94B2B') : (hov?'#DDD0C0':'#EDE3D6');
+  const cl = variant==='primary'?'#fff':'#1C1108';
+  return <button disabled={disabled} onClick={onClick} onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)} style={{background:bg,color:cl,border:'none',borderRadius:16,height:h,padding:'0 24px',fontFamily:'var(--font)',fontWeight:800,fontSize:size==='sm'?13:15,cursor:disabled?'not-allowed':'pointer',width:full?'100%':'auto',boxShadow:variant==='primary'&&!disabled?(hov?'0 6px 20px rgba(107,26,42,.4)':'0 4px 16px rgba(107,26,42,.3)'):'none',transition:'all .2s',display:'flex',alignItems:'center',justifyContent:'center',gap:8,...s}}>{children}</button>;
+};
+
+const Tag = ({ children, active, onClick, style:s={} }) => (
+  <button onClick={onClick} style={{background:active?'#C94B2B':'#fff',color:active?'#fff':'#7A5A48',border:`1px solid ${active?'#C94B2B':'#E8DDD0'}`,borderRadius:8,padding:'6px 14px',fontSize:12,fontWeight:active?700:600,fontFamily:'var(--font)',cursor:'pointer',letterSpacing:'.5px',transition:'all .15s',whiteSpace:'nowrap',...s}}>{children}</button>
+);
+
+const LiveProgressBar = ({ filled, total, showLabel=true, compact=false }) => {
+  const pct = Math.min(100,Math.round((filled/total)*100));
+  const [anim, setAnim] = useState(0);
+  useEffect(()=>{const t=setTimeout(()=>setAnim(pct),120);return()=>clearTimeout(t)},[pct]);
+  return (
+    <div>
+      {showLabel && <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+        <div style={{display:'flex',alignItems:'center',gap:6}}>
+          <span style={{background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,padding:'2px 7px',borderRadius:6,letterSpacing:1}}>LIVE</span>
+          <span style={{color:'#7A5A48',fontSize:12}}>{filled} / {total} ק"ג</span>
+        </div>
+        <span style={{color:'#C94B2B',fontWeight:800,fontSize:15}}>{pct}%</span>
+      </div>}
+      <div style={{background:'#EDE3D6',borderRadius:999,height:compact?8:12,overflow:'hidden'}}>
+        <div style={{width:`${anim}%`,height:'100%',background:'linear-gradient(90deg,#C94B2B,#E06038)',borderRadius:999,transition:'width 1.2s ease',position:'relative',overflow:'hidden'}}>
+          <div style={{position:'absolute',inset:0,background:'repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(255,255,255,.13) 6px,rgba(255,255,255,.13) 12px)',animation:'stripes 1s linear infinite'}}/>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const CountdownTimer = ({ endsAt, style:s={} }) => {
+  const [time, setTime] = useState('');
+  useEffect(()=>{
+    const upd=()=>{const d=endsAt-Date.now();if(d<=0){setTime('נסגר');return}const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),sec=Math.floor((d%60000)/1000);setTime(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`);};
+    upd();const id=setInterval(upd,1000);return()=>clearInterval(id);
+  },[endsAt]);
+  return <div style={{display:'flex',alignItems:'center',gap:5,background:'#1C1108',borderRadius:999,padding:'5px 12px',...s}}><Icon name="clock" size={13} color="#E8B84B"/><span style={{color:'#E8B84B',fontWeight:800,fontSize:13,letterSpacing:1,fontVariantNumeric:'tabular-nums'}}>{time}</span></div>;
+};
+
+const ProductCard = ({ product, onPress, wide=false }) => {
+  const [hov,setHov]=useState(false);
+  const imp=IMPORTERS.find(i=>i.id===product.importer);
+  const saving=Math.round((1-product.priceGroup/product.priceRetail)*100);
+  const groups=GROUPS.filter(g=>g.productId===product.id&&g.status==='active');
+  return (
+    <div onClick={()=>onPress&&onPress(product)} onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
+      style={{background:'#fff',borderRadius:16,overflow:'hidden',boxShadow:hov?'0 8px 28px rgba(42,21,24,.13)':'0 2px 12px rgba(42,21,24,.07)',cursor:'pointer',transition:'all .2s',transform:hov?'translateY(-3px)':'none',display:wide?'flex':'block'}}>
+      <div style={{height:wide?'auto':130,width:wide?120:'auto',background:`linear-gradient(135deg,${product.color1},${product.color2})`,flexShrink:0,position:'relative',display:'flex',alignItems:'flex-end',padding:10}}>
+        <GradeBadge grade={product.grade}/>
+        {groups.length>0&&<div style={{position:'absolute',top:10,left:10,background:'#C94B2B',borderRadius:6,padding:'3px 7px',display:'flex',alignItems:'center',gap:4}}>
+          <div style={{width:5,height:5,borderRadius:'50%',background:'#E8B84B',animation:'pulse 1.5s infinite'}}/><span style={{color:'#fff',fontSize:9,fontWeight:800,letterSpacing:1}}>LIVE</span>
+        </div>}
+      </div>
+      <div style={{padding:'12px 14px 14px',flex:1}}>
+        <div style={{fontSize:11,color:'#7A5A48',marginBottom:3}}>{imp?.name} · {imp?.origin}</div>
+        <div style={{fontWeight:700,fontSize:14,color:'#1C1108',marginBottom:8,lineHeight:1.3}}>{product.name}</div>
+        <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
+          <span style={{fontWeight:900,fontSize:17,color:'#C94B2B'}}>₪{product.priceGroup}</span>
+          <span style={{fontSize:12,color:'#7A5A48',textDecoration:'line-through'}}>₪{product.priceRetail}</span>
+          <span style={{background:'#FFF5F0',color:'#C94B2B',fontSize:10,fontWeight:700,padding:'2px 6px',borderRadius:6,marginRight:'auto'}}>-{saving}%</span>
+        </div>
+        <div style={{fontSize:11,color:'#7A5A48',marginTop:3}}>לק"ג</div>
+      </div>
+    </div>
+  );
+};
+
+const ImporterCard = ({ importerId }) => {
+  const imp=IMPORTERS.find(i=>i.id===importerId);if(!imp)return null;
+  return <div style={{display:'flex',alignItems:'center',gap:10,background:'#FAF5EE',borderRadius:12,padding:'12px 14px',border:'1px solid #E8DDD0'}}>
+    <div style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#C94B2B,#9E3B21)',display:'flex',alignItems:'center',justifyContent:'center',color:'#E8B84B',fontWeight:800,fontSize:13,flexShrink:0}}>{imp.logo}</div>
+    <div style={{flex:1}}>
+      <div style={{fontWeight:700,fontSize:14,color:'#1C1108'}}>{imp.name}</div>
+      <div style={{fontSize:11,color:'#7A5A48',display:'flex',alignItems:'center',gap:4}}><Icon name="map" size={11} color="#7A5A48"/>{imp.origin}</div>
+    </div>
+    <div>
+      <div style={{display:'flex',alignItems:'center',gap:3}}><Icon name="star" size={13} color="#E8B84B"/><span style={{fontWeight:700,fontSize:13}}>{imp.rating}</span></div>
+      <div style={{fontSize:10,color:'#7A5A48'}}>{imp.reviews} ביקורות</div>
+    </div>
+    {imp.verified&&<div style={{display:'flex',alignItems:'center',gap:3,background:'#F0FFF4',borderRadius:6,padding:'3px 8px'}}><Icon name="check" size={11} color="#2D6A3E"/><span style={{fontSize:10,fontWeight:700,color:'#2D6A3E'}}>מאומת</span></div>}
+  </div>;
+};
+
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
+const Sidebar = ({ active, onNavigate, cartCount, user }) => {
+  const bp = useBreakpoint();
+  const nav = [
+    {key:'home',icon:'home',label:'בית'},
+    {key:'catalog',icon:'search',label:'קטלוג'},
+    {key:'groups',icon:'group',label:'קבוצות'},
+    {key:'cart',icon:'cart',label:'עגלה',badge:cartCount},
+    {key:'profile',icon:'user',label:'פרופיל'},
+  ];
+  return (
+    <div className="sidebar">
+      <div className="sidebar-logo">
+        <div className="sidebar-logo-mark">MEATHUB</div>
+        <div className="sidebar-logo-sub">Premium Butcher</div>
+      </div>
+      <nav className="sidebar-nav">
+        {nav.map(item=>(
+          <button key={item.key} className={`sidebar-nav-item${active===item.key?' active':''}`}
+            onClick={()=>onNavigate(item.key==='profile'?(user?'profile':'login'):item.key)}>
+            <div style={{position:'relative',flexShrink:0}}>
+              <Icon name={item.icon} size={20} color={active===item.key?'#fff':'#7A5A48'}/>
+              {item.badge>0&&<div style={{position:'absolute',top:-5,left:-5,background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,borderRadius:'50%',width:15,height:15,display:'flex',alignItems:'center',justifyContent:'center',border:'2px solid #fff'}}>{item.badge}</div>}
+            </div>
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+      {user && (
+        <div className="sidebar-footer">
+          <div style={{display:'flex',alignItems:'center',gap:10}}>
+            <div style={{width:36,height:36,borderRadius:'50%',background:'linear-gradient(135deg,#C94B2B,#E8B84B)',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontWeight:800,fontSize:14,flexShrink:0}}>{user.name?.charAt(0)||'מ'}</div>
+            <div className="sidebar-footer-text" style={{flex:1,minWidth:0}}>
+              <div style={{fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{user.name}</div>
+              <div style={{fontSize:11,color:'#7A5A48',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{user.email}</div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─── Topbar ───────────────────────────────────────────────────────────────────
+const Topbar = ({ onNavigate, cartCount, user, screen, onSearch }) => {
+  const [q,setQ]=useState('');
+  const titles={home:'בית',catalog:'קטלוג נתחים',groups:'קבוצות פעילות',cart:'העגלה שלי',checkout:'תשלום',profile:'הפרופיל שלי',login:'כניסה',group:'פרטי קבוצה'};
+  return (
+    <div className="topbar">
+      <div style={{fontWeight:800,fontSize:17,color:'#1C1108',marginLeft:24}}>{titles[screen]||'MeatHub'}</div>
+      <div style={{position:'relative',flex:1,maxWidth:400}}>
+        <div style={{position:'absolute',right:14,top:'50%',transform:'translateY(-50%)',pointerEvents:'none'}}><Icon name="search" size={16} color="#7A5A48"/></div>
+        <input className="topbar-search" value={q} onChange={e=>{setQ(e.target.value);onSearch&&onSearch(e.target.value)}} placeholder="חיפוש נתח, יבואן, קבוצה..." style={{paddingRight:40}}/>
+      </div>
+      <div className="topbar-actions">
+        <button onClick={()=>onNavigate('cart')} style={{position:'relative',background:'#FAF5EE',border:'1px solid #E8DDD0',borderRadius:11,width:40,height:40,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}>
+          <Icon name="cart" size={18} color="#1C1108"/>
+          {cartCount>0&&<div style={{position:'absolute',top:-4,left:-4,background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,borderRadius:'50%',width:16,height:16,display:'flex',alignItems:'center',justifyContent:'center'}}>{cartCount}</div>}
+        </button>
+        {user ? (
+          <div onClick={()=>onNavigate('profile')} style={{width:40,height:40,borderRadius:'50%',background:'linear-gradient(135deg,#C94B2B,#E8B84B)',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontWeight:800,fontSize:15,cursor:'pointer'}}>{user.name?.charAt(0)||'מ'}</div>
+        ) : (
+          <Btn onClick={()=>onNavigate('login')} size="sm" style={{height:38,padding:'0 16px',fontSize:13}}>כניסה</Btn>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ─── Bottom Nav (mobile) ──────────────────────────────────────────────────────
+const BottomNav = ({ active, onNavigate, cartCount }) => {
+  const items=[{key:'home',icon:'home',label:'בית'},{key:'catalog',icon:'search',label:'קטלוג'},{key:'groups',icon:'group',label:'קבוצות'},{key:'cart',icon:'cart',label:'עגלה',badge:cartCount},{key:'profile',icon:'user',label:'פרופיל'}];
+  return (
+    <div className="bottom-nav">
+      {items.map(item=>(
+        <button key={item.key} onClick={()=>onNavigate(item.key)} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:3,padding:'10px 0 8px',background:'none',border:'none',cursor:'pointer',color:active===item.key?'#C94B2B':'#7A5A48',fontFamily:'var(--font)',position:'relative'}}>
+          {active===item.key&&<div style={{position:'absolute',top:0,left:'50%',transform:'translateX(-50%)',width:20,height:2,background:'#C94B2B',borderRadius:1}}/>}
+          <div style={{position:'relative'}}>
+            <Icon name={item.icon} size={22} color={active===item.key?'#C94B2B':'#7A5A48'}/>
+            {item.badge>0&&<div style={{position:'absolute',top:-4,left:-4,background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,borderRadius:'50%',width:15,height:15,display:'flex',alignItems:'center',justifyContent:'center'}}>{item.badge}</div>}
+          </div>
+          <span style={{fontSize:10,fontWeight:active===item.key?700:500}}>{item.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+};
+
+// ─── HOME SCREEN ─────────────────────────────────────────────────────────────
+const HomeScreen = ({ onNavigate, cart, bp }) => {
+  const hero=GROUPS[0], hp=PRODUCTS.find(p=>p.id===hero.productId);
+  const isDesktop=bp==='desktop', isTablet=bp==='tablet';
+  return (
+    <div className="fade-up">
+      {/* Page Hero */}
+      <div className="page-hero" onClick={()=>onNavigate('group',{groupId:hero.id})} style={{cursor:'pointer'}}>
+        <div style={{position:'absolute',inset:0,background:'repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,.02) 30px,rgba(255,255,255,.02) 60px)'}}/>
+        <div style={{position:'relative'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:16,flexWrap:'wrap',gap:10}}>
+            <div>
+              <div style={{display:'inline-flex',alignItems:'center',gap:6,background:'rgba(212,168,73,.18)',borderRadius:999,padding:'5px 12px',marginBottom:10}}>
+                <div style={{width:7,height:7,borderRadius:'50%',background:'#E8B84B',animation:'pulse 1.5s infinite'}}/>
+                <span style={{color:'#E8B84B',fontSize:11,fontWeight:800,letterSpacing:1}}>קבוצה פעילה עכשיו</span>
+              </div>
+              <div style={{color:'#fff',fontWeight:900,fontSize:isDesktop?28:22,lineHeight:1.25,marginBottom:6}}>{hero.title}</div>
+              <div style={{color:'rgba(255,255,255,.7)',fontSize:13,display:'flex',alignItems:'center',gap:6}}>
+                <Icon name="map" size={13} color="rgba(255,255,255,.6)"/>{hero.location} · {hero.pickup}
+              </div>
+            </div>
+            <CountdownTimer endsAt={hero.endsAt}/>
+          </div>
+          <div style={{maxWidth:480,marginBottom:16}}><LiveProgressBar filled={hero.filledKg} total={hero.totalKg}/></div>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:12}}>
+            <div style={{display:'flex'}}>
+              {hero.avatars.map((a,i)=>(
+                <div key={i} style={{width:30,height:30,borderRadius:'50%',background:[  '#E06038','#E8B84B','#9E3B21','#8B3A1A','#2D6A3E'][i%5],display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:11,fontWeight:800,border:'2px solid #C94B2B',marginRight:i>0?-9:0,zIndex:10-i}}>{a}</div>
+              ))}
+              <div style={{width:30,height:30,borderRadius:'50%',background:'rgba(255,255,255,.15)',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:9,fontWeight:700,border:'2px solid #C94B2B',marginRight:-9}}>+{hero.participants}</div>
+            </div>
+            <div style={{background:'#E8B84B',color:'#1C1108',fontWeight:800,fontSize:14,padding:'9px 22px',borderRadius:12}}>הצטרף עכשיו →</div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2-col on desktop */}
+      <div className={isDesktop?'desktop-2col':''} style={{gap:24}}>
+        <div>
+          {/* Catalog section */}
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}} className="px-mobile">
+            <div className="section-title" style={{marginBottom:0}}>קטלוג נתחים</div>
+            <button onClick={()=>onNavigate('catalog')} style={{background:'none',border:'none',color:'#C94B2B',fontWeight:700,fontSize:13,cursor:'pointer',fontFamily:'var(--font)'}}>הצג הכל</button>
+          </div>
+          {/* Category chips */}
+          <div style={{display:'flex',gap:8,overflowX:'auto',scrollbarWidth:'none',paddingBottom:4,marginBottom:16}} className="px-mobile">
+            {CATEGORIES.slice(0,6).map(c=><Tag key={c} active={c==='הכל'} onClick={()=>onNavigate('catalog',{category:c})}>{c}</Tag>)}
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:12}} className={`home-product-grid px-mobile`}>
+            {PRODUCTS.slice(0,isDesktop?6:4).map(p=>(
+              <ProductCard key={p.id} product={p} onPress={()=>onNavigate('group',{groupId:GROUPS.find(g=>g.productId===p.id)?.id||GROUPS[0].id})}/>
+            ))}
+          </div>
+        </div>
+
+        {/* Right panel - active groups */}
+        <div>
+          <div className="section-title px-mobile" style={{marginTop:isDesktop?0:24}}>קבוצות פעילות</div>
+          <div style={{display:'flex',flexDirection:'column',gap:10}} className="px-mobile">
+            {GROUPS.map(g=>{
+              const p=PRODUCTS.find(pr=>pr.id===g.productId);
+              return (
+                <div key={g.id} onClick={()=>onNavigate('group',{groupId:g.id})}
+                  style={{background:'#fff',borderRadius:14,padding:14,boxShadow:'0 2px 8px rgba(42,21,24,.07)',cursor:'pointer',display:'flex',gap:12,transition:'box-shadow .2s'}}
+                  onMouseEnter={e=>e.currentTarget.style.boxShadow='0 4px 16px rgba(42,21,24,.12)'}
+                  onMouseLeave={e=>e.currentTarget.style.boxShadow='0 2px 8px rgba(42,21,24,.07)'}>
+                  <div style={{width:52,height:52,borderRadius:11,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0,display:'flex',alignItems:'flex-end',padding:4}}>
+                    <GradeBadge grade={p.grade} size="sm"/>
+                  </div>
+                  <div style={{flex:1,minWidth:0}}>
+                    <div style={{fontWeight:700,fontSize:13,marginBottom:2,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{g.title}</div>
+                    <div style={{fontSize:11,color:'#7A5A48',marginBottom:6}}>{g.location} · {g.pickup}</div>
+                    <LiveProgressBar filled={g.filledKg} total={g.totalKg} showLabel={false} compact/>
+                  </div>
+                  <div style={{textAlign:'center',flexShrink:0}}>
+                    <div style={{fontWeight:900,fontSize:16,color:'#C94B2B'}}>₪{p.priceGroup}</div>
+                    <div style={{fontSize:10,color:'#7A5A48'}}>לק"ג</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─── CATALOG ─────────────────────────────────────────────────────────────────
+const CatalogScreen = ({ onNavigate, bp }) => {
+  const [search,setSearch]=useState('');
+  const [cat,setCat]=useState('הכל');
+  const [grade,setGrade]=useState('הכל');
+  const [sort,setSort]=useState('price_asc');
+  const isDesktop=bp==='desktop';
+
+  const filtered=useMemo(()=>{
+    let l=[...PRODUCTS];
+    if(search) l=l.filter(p=>p.name.includes(search)||p.nameEn.toLowerCase().includes(search.toLowerCase())||IMPORTERS.find(i=>i.id===p.importer)?.name.includes(search));
+    if(cat!=='הכל') l=l.filter(p=>p.category===cat);
+    if(grade!=='הכל') l=l.filter(p=>p.grade===grade);
+    if(sort==='price_asc') l.sort((a,b)=>a.priceGroup-b.priceGroup);
+    if(sort==='price_desc') l.sort((a,b)=>b.priceGroup-a.priceGroup);
+    if(sort==='saving') l.sort((a,b)=>(b.priceRetail-b.priceGroup)-(a.priceRetail-a.priceGroup));
+    if(sort==='grade') l.sort((a,b)=>b.grade.localeCompare(a.grade));
+    return l;
+  },[search,cat,grade,sort]);
+
+  return (
+    <div className="fade-up">
+      {/* Desktop sidebar filters */}
+      {isDesktop ? (
+        <div style={{display:'grid',gridTemplateColumns:'220px 1fr',gap:24,alignItems:'start'}}>
+          {/* Filter sidebar */}
+          <div style={{background:'#fff',borderRadius:16,padding:20,boxShadow:'var(--shadow-card)',position:'sticky',top:16}}>
+            <div style={{fontWeight:800,fontSize:15,marginBottom:16}}>סינון</div>
+            <div style={{marginBottom:20}}>
+              <div style={{fontWeight:700,fontSize:13,marginBottom:10,color:'#7A5A48'}}>קטגוריה</div>
+              <div style={{display:'flex',flexDirection:'column',gap:4}}>
+                {CATEGORIES.map(c=><button key={c} onClick={()=>setCat(c)} style={{background:cat===c?'#C94B2B':'none',color:cat===c?'#fff':'#1C1108',border:'none',borderRadius:8,padding:'8px 12px',fontFamily:'var(--font)',fontWeight:cat===c?700:500,fontSize:13,cursor:'pointer',textAlign:'right',transition:'all .15s'}}>{c}</button>)}
+              </div>
+            </div>
+            <div style={{height:1,background:'#E8DDD0',marginBottom:20}}/>
+            <div style={{marginBottom:20}}>
+              <div style={{fontWeight:700,fontSize:13,marginBottom:10,color:'#7A5A48'}}>דרגת Grade</div>
+              <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
+                {GRADES.map(g=><Tag key={g} active={grade===g} onClick={()=>setGrade(g)} style={{minWidth:40,textAlign:'center'}}>{g}</Tag>)}
+              </div>
+            </div>
+            <div style={{height:1,background:'#E8DDD0',marginBottom:20}}/>
+            <div>
+              <div style={{fontWeight:700,fontSize:13,marginBottom:10,color:'#7A5A48'}}>מיון</div>
+              <div style={{display:'flex',flexDirection:'column',gap:4}}>
+                {[{k:'price_asc',l:'מחיר: נמוך → גבוה'},{k:'price_desc',l:'מחיר: גבוה → נמוך'},{k:'saving',l:'חיסכון הכי גבוה'},{k:'grade',l:'Grade הכי גבוה'}].map(s=>(
+                  <button key={s.k} onClick={()=>setSort(s.k)} style={{background:sort===s.k?'#FAF5EE':'none',color:sort===s.k?'#C94B2B':'#1C1108',border:sort===s.k?'1px solid #E8DDD0':'1px solid transparent',borderRadius:8,padding:'8px 12px',fontFamily:'var(--font)',fontWeight:sort===s.k?700:500,fontSize:13,cursor:'pointer',textAlign:'right',transition:'all .15s'}}>{s.l}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* Grid */}
+          <div>
+            <div style={{marginBottom:14,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+              <div style={{fontWeight:800,fontSize:15}}>{filtered.length} נתחים</div>
+              <div style={{position:'relative'}}>
+                <div style={{position:'absolute',right:12,top:'50%',transform:'translateY(-50%)',pointerEvents:'none'}}><Icon name="search" size={15} color="#7A5A48"/></div>
+                <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש..." style={{height:38,borderRadius:999,border:'1px solid #E8DDD0',paddingRight:36,paddingLeft:14,fontSize:13,fontFamily:'var(--font)',outline:'none',background:'#fff',width:200}}/>
+              </div>
+            </div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:14}} className="catalog-grid">
+              {filtered.map(p=><ProductCard key={p.id} product={p} onPress={()=>onNavigate('group',{groupId:GROUPS.find(g=>g.productId===p.id)?.id||GROUPS[0].id})}/>)}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Mobile/tablet chips + filters */}
+          <div style={{padding:'0 0 4px'}} className="px-mobile">
+            <div style={{display:'flex',gap:8,overflowX:'auto',scrollbarWidth:'none',paddingBottom:4,marginBottom:10}}>
+              {CATEGORIES.map(c=><Tag key={c} active={cat===c} onClick={()=>setCat(c)}>{c}</Tag>)}
+            </div>
+            <div style={{display:'flex',gap:8,overflowX:'auto',scrollbarWidth:'none',paddingBottom:8}}>
+              {GRADES.map(g=><Tag key={g} active={grade===g} onClick={()=>setGrade(g)}>{g}</Tag>)}
+            </div>
+          </div>
+          <div style={{padding:'8px 0 6px',fontSize:12,color:'#7A5A48',fontWeight:600}} className="px-mobile">{filtered.length} נתחים</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}} className="catalog-grid px-mobile">
+            {filtered.map(p=><ProductCard key={p.id} product={p} onPress={()=>onNavigate('group',{groupId:GROUPS.find(g=>g.productId===p.id)?.id||GROUPS[0].id})}/>)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+// ─── GROUP VIEW ───────────────────────────────────────────────────────────────
+const GroupViewScreen = ({ onNavigate, groupId, onAddToCart, cart, bp }) => {
+  const group=GROUPS.find(g=>g.id===groupId)||GROUPS[0];
+  const product=PRODUCTS.find(p=>p.id===group.productId);
+  const [qty,setQty]=useState(1);
+  const [filled,setFilled]=useState(group.filledKg);
+  const [toast,setToast]=useState(false);
+  const inCart=cart.some(i=>i.groupId===group.id);
+  const isDesktop=bp==='desktop';
+
+  useEffect(()=>{
+    const id=setInterval(()=>setFilled(v=>Math.min(group.totalKg,Math.max(group.filledKg-2,v+(Math.random()-.3)*.5))),3000);
+    return()=>clearInterval(id);
+  },[group]);
+
+  const pct=Math.min(100,Math.round((filled/group.totalKg)*100));
+  const saving=Math.round((1-product.priceGroup/product.priceRetail)*100);
+  const total=(product.priceGroup*qty).toFixed(0);
+
+  const handleJoin=()=>{
+    if(inCart){onNavigate('cart');return;}
+    onAddToCart({groupId:group.id,productId:product.id,qty,pricePerKg:product.priceGroup});
+    setToast(true);setTimeout(()=>setToast(false),2500);
+  };
+
+  const Details = () => (
+    <>
+      {/* Price */}
+      <div className="card" style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}}>
+        <div>
+          <div style={{fontSize:12,color:'#7A5A48',marginBottom:4}}>מחיר קבוצה</div>
+          <div style={{display:'flex',alignItems:'baseline',gap:8}}>
+            <span style={{fontWeight:900,fontSize:30,color:'#C94B2B'}}>₪{product.priceGroup}</span>
+            <span style={{fontSize:14,color:'#7A5A48',textDecoration:'line-through'}}>₪{product.priceRetail}</span>
+          </div>
+          <div style={{fontSize:11,color:'#7A5A48'}}>לק"ג · כולל מע"מ</div>
+        </div>
+        <div style={{background:'#FAF5EE',borderRadius:12,padding:'10px 18px',textAlign:'center',border:'1px solid #E8DDD0'}}>
+          <div style={{fontWeight:900,fontSize:22,color:'#C94B2B'}}>-{saving}%</div>
+          <div style={{fontSize:11,color:'#7A5A48'}}>חיסכון</div>
+        </div>
+      </div>
+
+      {/* Progress */}
+      <div className="card" style={{marginBottom:16}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}>
+          <div style={{fontWeight:800,fontSize:14}}>מצב מילוי הקבוצה</div>
+          <CountdownTimer endsAt={group.endsAt}/>
+        </div>
+        <div style={{marginBottom:12}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+            <div style={{display:'flex',alignItems:'center',gap:6}}>
+              <div style={{width:8,height:8,borderRadius:'50%',background:'#C94B2B',animation:'pulse 1.5s infinite'}}/>
+              <span style={{background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,padding:'2px 7px',borderRadius:6,letterSpacing:1}}>LIVE</span>
+              <span style={{color:'#7A5A48',fontSize:12}}>{filled.toFixed(1)} / {group.totalKg} ק"ג</span>
+            </div>
+            <span style={{color:'#C94B2B',fontWeight:900,fontSize:18}}>{pct}%</span>
+          </div>
+          <div style={{background:'#EDE3D6',borderRadius:999,height:14,overflow:'hidden'}}>
+            <div style={{width:`${pct}%`,height:'100%',background:'linear-gradient(90deg,#C94B2B,#E06038)',borderRadius:999,transition:'width 1.5s ease',position:'relative',overflow:'hidden'}}>
+              <div style={{position:'absolute',inset:0,background:'repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,.15) 8px,rgba(255,255,255,.15) 16px)',animation:'stripes 1s linear infinite'}}/>
+            </div>
+          </div>
+        </div>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <div style={{display:'flex'}}>
+            {group.avatars.map((a,i)=>(
+              <div key={i} style={{width:30,height:30,borderRadius:'50%',background:['#C94B2B','#E8B84B','#9E3B21','#8B3A1A','#2D6A3E'][i%5],display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:11,fontWeight:800,border:'2px solid #fff',marginRight:i>0?-8:0,zIndex:10-i}}>{a}</div>
+            ))}
+          </div>
+          <span style={{fontSize:12,color:'#7A5A48'}}><strong>{group.participants}</strong> משתתפים</span>
+        </div>
+      </div>
+
+      {/* Pickup */}
+      <div className="card" style={{display:'flex',gap:20,marginBottom:16}}>
+        {[{icon:'map',label:'נקודת איסוף',val:group.location},{icon:'clock',label:'מועד איסוף',val:group.pickup}].map(r=>(
+          <div key={r.label} style={{flex:1,display:'flex',alignItems:'center',gap:10}}>
+            <Icon name={r.icon} size={20} color="#C94B2B"/>
+            <div><div style={{fontSize:11,color:'#7A5A48'}}>{r.label}</div><div style={{fontWeight:700,fontSize:14}}>{r.val}</div></div>
+          </div>
+        ))}
+      </div>
+
+      {/* Importer */}
+      <div style={{marginBottom:16}}><ImporterCard importerId={group.importer}/></div>
+
+      {/* Qty */}
+      <div className="card" style={{marginBottom:16}}>
+        <div style={{fontWeight:700,fontSize:14,marginBottom:14}}>כמות (ק"ג)</div>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <div style={{display:'flex',alignItems:'center',background:'#FAF5EE',borderRadius:12,border:'1px solid #E8DDD0',overflow:'hidden'}}>
+            <button onClick={()=>setQty(q=>Math.max(1,q-1))} style={{width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:'none',cursor:'pointer'}}><Icon name="minus" size={18} color="#C94B2B"/></button>
+            <div style={{width:50,textAlign:'center',fontWeight:800,fontSize:18}}>{qty}</div>
+            <button onClick={()=>setQty(q=>Math.min(20,q+1))} style={{width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:'none',cursor:'pointer'}}><Icon name="plus" size={18} color="#C94B2B"/></button>
+          </div>
+          <div style={{textAlign:'left'}}>
+            <div style={{fontSize:11,color:'#7A5A48'}}>סה"כ</div>
+            <div style={{fontWeight:900,fontSize:26,color:'#C94B2B'}}>₪{total}</div>
+            <div style={{fontSize:11,color:'#2D6A3E',fontWeight:600}}>חיסכון ₪{((product.priceRetail-product.priceGroup)*qty).toFixed(0)}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Trust */}
+      <div style={{background:'#FAF5EE',borderRadius:12,padding:'10px 14px',display:'flex',alignItems:'center',gap:10,border:'1px solid #E8DDD0',marginBottom:isDesktop?0:80}}>
+        <Icon name="lock" size={16} color="#C94B2B"/>
+        <span style={{fontSize:12,color:'#7A5A48'}}>החיוב מבוצע <strong>רק לאחר סגירת הקבוצה</strong>. ביטול חינם עד 24 שעות.</span>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="fade-up">
+      {toast&&<div style={{position:'fixed',top:90,left:'50%',transform:'translateX(-50%)',background:'#2D6A3E',color:'#fff',borderRadius:12,padding:'12px 24px',fontWeight:700,fontSize:14,zIndex:300,display:'flex',alignItems:'center',gap:8,boxShadow:'0 4px 20px rgba(0,0,0,.2)',whiteSpace:'nowrap'}}><Icon name="check" size={18} color="#fff"/>הצטרפת לקבוצה!</div>}
+
+      {/* Hero banner */}
+      <div style={{height:isDesktop?260:200,background:`linear-gradient(160deg,${product.color1},${product.color2})`,borderRadius:isDesktop?16:0,marginBottom:20,position:'relative',display:'flex',flexDirection:'column',justifyContent:'flex-end',padding:24,overflow:'hidden'}}>
+        <div style={{position:'absolute',top:16,right:16}}><GradeBadge grade={product.grade} size="lg"/></div>
+        {isDesktop&&<button onClick={()=>onNavigate('catalog')} style={{position:'absolute',top:16,left:16,background:'rgba(255,255,255,.15)',border:'none',borderRadius:10,padding:'8px 14px',color:'#fff',fontWeight:700,fontSize:13,cursor:'pointer',fontFamily:'var(--font)',display:'flex',alignItems:'center',gap:6}}><Icon name="back" size={16} color="#fff"/>חזרה</button>}
+        <div style={{color:'rgba(255,255,255,.8)',fontSize:12,marginBottom:4}}>{IMPORTERS.find(i=>i.id===group.importer)?.name} · {IMPORTERS.find(i=>i.id===group.importer)?.origin}</div>
+        <div style={{color:'#fff',fontWeight:900,fontSize:isDesktop?28:22,marginBottom:6}}>{product.name}</div>
+        <div style={{color:'rgba(255,255,255,.75)',fontSize:13}}>{product.description}</div>
+      </div>
+
+      {isDesktop ? (
+        <div style={{display:'grid',gridTemplateColumns:'1fr 340px',gap:24,alignItems:'start'}}>
+          <Details/>
+          <div style={{position:'sticky',top:16}}>
+            <div className="card">
+              <div style={{fontWeight:800,fontSize:16,marginBottom:16}}>הצטרף לקבוצה</div>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}}>
+                <span style={{fontWeight:900,fontSize:28,color:'#C94B2B'}}>₪{total}</span>
+                <span style={{background:'#FFF5F0',color:'#C94B2B',fontWeight:800,fontSize:14,padding:'6px 12px',borderRadius:8}}>-{saving}%</span>
+              </div>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20,background:'#FAF5EE',borderRadius:12,padding:'10px 14px',border:'1px solid #E8DDD0'}}>
+                <div style={{display:'flex',alignItems:'center',background:'#fff',borderRadius:10,border:'1px solid #E8DDD0',overflow:'hidden'}}>
+                  <button onClick={()=>setQty(q=>Math.max(1,q-1))} style={{width:40,height:40,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:'none',cursor:'pointer'}}><Icon name="minus" size={16} color="#C94B2B"/></button>
+                  <div style={{width:44,textAlign:'center',fontWeight:800,fontSize:16}}>{qty}</div>
+                  <button onClick={()=>setQty(q=>Math.min(20,q+1))} style={{width:40,height:40,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:'none',cursor:'pointer'}}><Icon name="plus" size={16} color="#C94B2B"/></button>
+                </div>
+                <span style={{fontSize:13,fontWeight:600,color:'#7A5A48'}}>{qty} ק"ג</span>
+              </div>
+              <Btn full size="lg" onClick={handleJoin}>{inCart?'← עבור לעגלה':`הצטרף · ₪${total}`}</Btn>
+              <div style={{display:'flex',alignItems:'center',gap:8,marginTop:12,justifyContent:'center'}}>
+                <Icon name="lock" size={13} color="#7A5A48"/><span style={{fontSize:11,color:'#7A5A48'}}>חיוב רק לאחר סגירת הקבוצה</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div style={{padding:'0 16px'}}><Details/></div>
+          <div style={{position:'fixed',bottom:0,left:0,right:0,background:'#fff',borderTop:'1px solid #E8DDD0',padding:'12px 16px',zIndex:99}}>
+            <Btn full size="lg" onClick={handleJoin} style={{fontSize:17}}>{inCart?'← עבור לעגלה':`הצטרף · ₪${total}`}</Btn>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+// ─── GROUPS SCREEN ────────────────────────────────────────────────────────────
+const GroupsScreen = ({ onNavigate, bp }) => {
+  const isDesktop=bp==='desktop';
+  return (
+    <div className="fade-up">
+      <div style={{display:'grid',gridTemplateColumns:isDesktop?'repeat(2,1fr)':'1fr',gap:16}} className="px-mobile">
+        {GROUPS.map(g=>{
+          const p=PRODUCTS.find(pr=>pr.id===g.productId),imp=IMPORTERS.find(i=>i.id===g.importer);
+          return (
+            <div key={g.id} onClick={()=>onNavigate('group',{groupId:g.id})}
+              style={{background:'#fff',borderRadius:16,overflow:'hidden',boxShadow:'0 2px 10px rgba(42,21,24,.08)',cursor:'pointer',transition:'box-shadow .2s'}}
+              onMouseEnter={e=>e.currentTarget.style.boxShadow='0 6px 24px rgba(42,21,24,.14)'}
+              onMouseLeave={e=>e.currentTarget.style.boxShadow='0 2px 10px rgba(42,21,24,.08)'}>
+              <div style={{height:90,background:`linear-gradient(135deg,${p.color1},${p.color2})`,display:'flex',alignItems:'flex-end',justifyContent:'space-between',padding:'0 16px 12px'}}>
+                <GradeBadge grade={p.grade}/>
+                <CountdownTimer endsAt={g.endsAt} style={{transform:'scale(.85)',transformOrigin:'right center'}}/>
+              </div>
+              <div style={{padding:16}}>
+                <div style={{fontWeight:700,fontSize:15,marginBottom:4}}>{g.title}</div>
+                <div style={{fontSize:12,color:'#7A5A48',marginBottom:12,display:'flex',alignItems:'center',gap:5}}><Icon name="map" size={12} color="#7A5A48"/>{g.location} · {g.pickup} · {imp?.name}</div>
+                <LiveProgressBar filled={g.filledKg} total={g.totalKg}/>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:14}}>
+                  <div style={{display:'flex'}}>
+                    {g.avatars.slice(0,4).map((a,i)=><div key={i} style={{width:26,height:26,borderRadius:'50%',background:['#C94B2B','#E8B84B','#9E3B21','#2D6A3E'][i%4],display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:10,fontWeight:800,border:'2px solid #fff',marginRight:i>0?-7:0}}>{a}</div>)}
+                  </div>
+                  <div style={{display:'flex',alignItems:'center',gap:10}}>
+                    <span style={{fontWeight:900,fontSize:18,color:'#C94B2B'}}>₪{p.priceGroup}</span>
+                    <div style={{background:'#C94B2B',color:'#fff',fontWeight:800,fontSize:12,padding:'7px 16px',borderRadius:10}}>הצטרף</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+const CartScreen = ({ onNavigate, cart, onRemove, bp }) => {
+  const isDesktop=bp==='desktop';
+  const total=cart.reduce((s,i)=>{const p=PRODUCTS.find(pr=>pr.id===i.productId);return s+(p?p.priceGroup*i.qty:0);},0);
+  return (
+    <div className="fade-up">
+      {cart.length===0 ? (
+        <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'80px 32px',textAlign:'center'}}>
+          <div style={{width:80,height:80,borderRadius:'50%',background:'#EDE3D6',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:20}}><Icon name="cart" size={36} color="#7A5A48"/></div>
+          <div style={{fontWeight:800,fontSize:18,marginBottom:8}}>העגלה ריקה</div>
+          <div style={{fontSize:14,color:'#7A5A48',marginBottom:24}}>הצטרף לקבוצת רכישה כדי להתחיל</div>
+          <Btn onClick={()=>onNavigate('catalog')}>גלה קבוצות פעילות</Btn>
+        </div>
+      ) : (
+        <div className={isDesktop?'desktop-2col':''} style={{gap:24,alignItems:'start'}}>
+          <div style={{display:'flex',flexDirection:'column',gap:12}} className="px-mobile">
+            {cart.map(item=>{
+              const p=PRODUCTS.find(pr=>pr.id===item.productId),g=GROUPS.find(gr=>gr.id===item.groupId);
+              if(!p||!g)return null;
+              return (
+                <div key={item.groupId} style={{background:'#fff',borderRadius:16,padding:16,boxShadow:'var(--shadow-card)',display:'flex',gap:14}}>
+                  <div style={{width:65,height:65,borderRadius:13,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0,display:'flex',alignItems:'flex-end',padding:5}}><GradeBadge grade={p.grade} size="sm"/></div>
+                  <div style={{flex:1,minWidth:0}}>
+                    <div style={{fontWeight:700,fontSize:15,marginBottom:3}}>{p.name}</div>
+                    <div style={{fontSize:12,color:'#7A5A48',marginBottom:8,display:'flex',alignItems:'center',gap:4}}><Icon name="map" size={12} color="#7A5A48"/>{g.location} · {g.pickup}</div>
+                    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8}}>
+                      <div><span style={{fontWeight:900,fontSize:17,color:'#C94B2B'}}>₪{(p.priceGroup*item.qty).toFixed(0)}</span><span style={{fontSize:12,color:'#7A5A48',marginRight:6}}>{item.qty} ק"ג × ₪{p.priceGroup}</span></div>
+                      <button onClick={()=>onRemove(item.groupId)} style={{background:'none',border:'1px solid #E8DDD0',borderRadius:8,padding:'4px 12px',color:'#C0392B',fontSize:12,fontWeight:600,cursor:'pointer',fontFamily:'var(--font)'}}>הסר</button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {/* Summary */}
+          <div style={{position:isDesktop?'sticky':'static',top:16}} className="px-mobile">
+            <div style={{background:'#fff',borderRadius:16,padding:20,boxShadow:'var(--shadow-card)'}}>
+              <div style={{fontWeight:800,fontSize:15,marginBottom:16}}>סיכום הזמנה</div>
+              {[{l:'סכום ביניים',v:`₪${total.toFixed(0)}`},{l:'עמלת תפעול (6%)',v:`₪${(total*.06).toFixed(0)}`}].map(r=>(
+                <div key={r.l} style={{display:'flex',justifyContent:'space-between',marginBottom:10}}><span style={{color:'#7A5A48',fontSize:14}}>{r.l}</span><span style={{fontWeight:600,fontSize:14}}>{r.v}</span></div>
+              ))}
+              <div style={{height:1,background:'#E8DDD0',margin:'14px 0'}}/>
+              <div style={{display:'flex',justifyContent:'space-between',marginBottom:16}}><span style={{fontWeight:800,fontSize:16}}>סה"כ</span><span style={{fontWeight:900,fontSize:20,color:'#C94B2B'}}>₪{(total*1.06).toFixed(0)}</span></div>
+              <div style={{background:'#F0FFF4',borderRadius:9,padding:'9px 13px',marginBottom:16,display:'flex',alignItems:'center',gap:8}}><Icon name="lock" size={14} color="#2D6A3E"/><span style={{fontSize:12,color:'#2D6A3E',fontWeight:600}}>חיוב רק לאחר סגירת כל הקבוצות</span></div>
+              <Btn full size="lg" onClick={()=>onNavigate('checkout')}>המשך לתשלום →</Btn>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─── CHECKOUT ─────────────────────────────────────────────────────────────────
+const CheckoutScreen = ({ onNavigate, cart, onClearCart, bp }) => {
+  const [step,setStep]=useState(0);
+  const [pay,setPay]=useState('visa');
+  const [cardNum,setCardNum]=useState('');
+  const [exp,setExp]=useState('');
+  const [cvv,setCvv]=useState('');
+  const [loading,setLoading]=useState(false);
+  const [err,setErr]=useState('');
+  const isDesktop=bp==='desktop';
+  const total=cart.reduce((s,i)=>{const p=PRODUCTS.find(pr=>pr.id===i.productId);return s+(p?p.priceGroup*i.qty:0);},0)*1.06;
+  const steps=['סיכום','תשלום','אישור'];
+
+  const handlePay=()=>{
+    if(pay==='visa'&&cardNum.replace(/\s/g,'').length<12){setErr('נא להזין מספר כרטיס תקין');return;}
+    setErr('');setLoading(true);
+    setTimeout(()=>{setLoading(false);setStep(2);onClearCart&&onClearCart();},1800);
+  };
+
+  if(step===2) return (
+    <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'60px 32px',textAlign:'center',minHeight:'60vh'}} className="fade-up">
+      <div style={{width:80,height:80,borderRadius:'50%',background:'#2D6A3E',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:20,boxShadow:'0 4px 20px rgba(45,106,62,.3)'}}><Icon name="check" size={40} color="#fff"/></div>
+      <div style={{fontWeight:900,fontSize:26,marginBottom:8}}>ההזמנה אושרה!</div>
+      <div style={{fontSize:14,color:'#7A5A48',marginBottom:28}}>תקבל התראה כשהקבוצה תסגר</div>
+      <div style={{background:'#fff',borderRadius:18,padding:24,width:'100%',maxWidth:340,boxShadow:'var(--shadow-card)',marginBottom:24}}>
+        <div style={{fontSize:12,color:'#7A5A48',marginBottom:4}}>מספר הזמנה</div>
+        <div style={{fontWeight:800,fontSize:18,letterSpacing:2,marginBottom:16}}>#MH-{Math.floor(Math.random()*90000+10000)}</div>
+        <div style={{background:'#EDE3D6',borderRadius:10,padding:20,border:'2px dashed #C94B2B',display:'flex',flexDirection:'column',alignItems:'center',gap:6}}>
+          <Icon name="qr" size={64} color="#1C1108"/>
+          <div style={{fontSize:11,color:'#7A5A48',fontWeight:600}}>QR לאיסוף</div>
+        </div>
+      </div>
+      <Btn onClick={()=>onNavigate('home')} style={{minWidth:200}}>חזור לדף הבית</Btn>
+    </div>
+  );
+
+  const StepDots = () => (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:0,paddingBottom:20}}>
+      {steps.map((s,i)=>(
+        <React.Fragment key={i}>
+          <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
+            <div style={{width:28,height:28,borderRadius:'50%',background:i<step?'#2D6A3E':i===step?'#C94B2B':'#EDE3D6',display:'flex',alignItems:'center',justifyContent:'center',transition:'all .3s'}}>
+              {i<step?<Icon name="check" size={14} color="#fff"/>:<span style={{color:i===step?'#fff':'#7A5A48',fontSize:12,fontWeight:700}}>{i+1}</span>}
+            </div>
+            <span style={{fontSize:10,color:i===step?'#C94B2B':'#7A5A48',fontWeight:i===step?700:500}}>{s}</span>
+          </div>
+          {i<2&&<div style={{width:52,height:2,background:i<step?'#2D6A3E':'#E8DDD0',marginBottom:14,transition:'background .3s'}}/>}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+
+  const inp={width:'100%',height:46,borderRadius:12,border:'1px solid #E8DDD0',padding:'0 14px',fontSize:14,fontFamily:'var(--font)',outline:'none',marginBottom:12,display:'block'};
+
+  return (
+    <div className="fade-up">
+      <StepDots/>
+      <div style={{maxWidth:isDesktop?560:9999,margin:'0 auto'}} className="px-mobile">
+        {step===0&&(
+          <>
+            {cart.map(item=>{
+              const p=PRODUCTS.find(pr=>pr.id===item.productId),g=GROUPS.find(gr=>gr.id===item.groupId);if(!p||!g)return null;
+              return <div key={item.groupId} style={{background:'#fff',borderRadius:14,padding:14,marginBottom:10,boxShadow:'var(--shadow-card)',display:'flex',gap:12}}>
+                <div style={{width:50,height:50,borderRadius:10,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0}}/>
+                <div style={{flex:1}}><div style={{fontWeight:700,fontSize:14}}>{p.name}</div><div style={{fontSize:12,color:'#7A5A48'}}>{item.qty} ק"ג · {g.location}</div></div>
+                <div style={{fontWeight:800,fontSize:15,color:'#C94B2B'}}>₪{(p.priceGroup*item.qty).toFixed(0)}</div>
+              </div>;
+            })}
+            <div style={{background:'#fff',borderRadius:14,padding:16,boxShadow:'var(--shadow-card)',marginBottom:14}}>
+              <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}><span style={{color:'#7A5A48',fontSize:13}}>סכום ביניים</span><span style={{fontWeight:600}}>{cart.reduce((s,i)=>{const p=PRODUCTS.find(pr=>pr.id===i.productId);return s+(p?p.priceGroup*i.qty:0);},0).toFixed(0)}₪</span></div>
+              <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}><span style={{color:'#7A5A48',fontSize:13}}>עמלת תפעול (6%)</span><span style={{fontWeight:600}}>{(cart.reduce((s,i)=>{const p=PRODUCTS.find(pr=>pr.id===i.productId);return s+(p?p.priceGroup*i.qty:0);},0)*.06).toFixed(0)}₪</span></div>
+              <div style={{height:1,background:'#E8DDD0',margin:'10px 0'}}/>
+              <div style={{display:'flex',justifyContent:'space-between'}}><span style={{fontWeight:800}}>סה"כ</span><span style={{fontWeight:900,fontSize:18,color:'#C94B2B'}}>₪{total.toFixed(0)}</span></div>
+            </div>
+            <Btn full size="lg" onClick={()=>setStep(1)}>המשך לתשלום →</Btn>
+          </>
+        )}
+        {step===1&&(
+          <>
+            <div style={{fontWeight:800,fontSize:15,marginBottom:14}}>אמצעי תשלום</div>
+            <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:16}}>
+              {[{k:'visa',l:'כרטיס אשראי',s:'Visa, Mastercard, Amex'},{k:'bit',l:'Bit',s:'ביט'},{k:'paybox',l:'PayBox',s:'פייבוקס'}].map(m=>(
+                <div key={m.k} onClick={()=>setPay(m.k)} style={{background:'#fff',borderRadius:14,padding:'14px 16px',border:`2px solid ${pay===m.k?'#C94B2B':'#E8DDD0'}`,cursor:'pointer',display:'flex',alignItems:'center',gap:12,transition:'border-color .2s'}}>
+                  <div style={{width:20,height:20,borderRadius:'50%',border:`2px solid ${pay===m.k?'#C94B2B':'#E8DDD0'}`,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>{pay===m.k&&<div style={{width:10,height:10,borderRadius:'50%',background:'#C94B2B'}}/>}</div>
+                  <div style={{flex:1}}><div style={{fontWeight:700,fontSize:14}}>{m.l}</div><div style={{fontSize:11,color:'#7A5A48'}}>{m.s}</div></div>
+                </div>
+              ))}
+            </div>
+            {pay==='visa'&&(
+              <div style={{background:'#fff',borderRadius:14,padding:16,marginBottom:14,boxShadow:'var(--shadow-card)'}}>
+                <label style={{fontSize:12,fontWeight:600,color:'#7A5A48',display:'block',marginBottom:6}}>מספר כרטיס</label>
+                <input value={cardNum} onChange={e=>setCardNum(e.target.value.replace(/[^\d\s]/g,'').substring(0,19))} placeholder="0000 0000 0000 0000" style={{...inp,direction:'ltr',textAlign:'left',border:`1px solid ${err?'#C0392B':'#E8DDD0'}`}}/>
+                <div style={{display:'flex',gap:12}}>
+                  <div style={{flex:1}}><label style={{fontSize:12,fontWeight:600,color:'#7A5A48',display:'block',marginBottom:6}}>תוקף</label><input value={exp} onChange={e=>setExp(e.target.value)} placeholder="MM/YY" style={{...inp,direction:'ltr',textAlign:'left'}}/></div>
+                  <div style={{flex:1}}><label style={{fontSize:12,fontWeight:600,color:'#7A5A48',display:'block',marginBottom:6}}>CVV</label><input value={cvv} onChange={e=>setCvv(e.target.value)} placeholder="000" style={{...inp,direction:'ltr',textAlign:'left'}}/></div>
+                </div>
+                {err&&<div style={{color:'#C0392B',fontSize:12}}>{err}</div>}
+              </div>
+            )}
+            <div style={{background:'#FAF5EE',borderRadius:12,padding:'10px 14px',marginBottom:16,display:'flex',alignItems:'center',gap:8,border:'1px solid #E8DDD0'}}><Icon name="lock" size={15} color="#C94B2B"/><span style={{fontSize:12,color:'#7A5A48'}}>תשלום מאובטח. חיוב רק לאחר סגירת הקבוצה.</span></div>
+            <Btn full size="lg" onClick={handlePay} disabled={loading}>{loading?'מעבד...': `שלם ₪${total.toFixed(0)}`}</Btn>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ─── LOGIN ────────────────────────────────────────────────────────────────────
+const LoginScreen = ({ onNavigate, onLogin, bp }) => {
+  const [mode,setMode]=useState('login');
+  const [email,setEmail]=useState('');
+  const [pw,setPw]=useState('');
+  const [name,setName]=useState('');
+  const [loading,setLoading]=useState(false);
+  const [err,setErr]=useState('');
+  const isDesktop=bp==='desktop';
+
+  const submit=()=>{
+    if(!email.includes('@')){setErr('כתובת אימייל לא תקינה');return;}
+    if(pw.length<6){setErr('סיסמה חייבת להכיל לפחות 6 תווים');return;}
+    setErr('');setLoading(true);
+    setTimeout(()=>{setLoading(false);onLogin({name:name||email.split('@')[0],email});onNavigate('home');},1500);
+  };
+
+  const inp={width:'100%',height:48,borderRadius:12,border:'1px solid #E8DDD0',background:'#fff',padding:'0 16px',fontSize:14,fontFamily:'var(--font)',color:'#1C1108',outline:'none',marginBottom:12,display:'block',boxShadow:'0 1px 4px rgba(42,21,24,.05)'};
+
+  return (
+    <div className="fade-up" style={{display:'flex',minHeight:isDesktop?'80vh':'100vh'}}>
+      {isDesktop&&(
+        <div style={{flex:1,background:'linear-gradient(160deg,#C94B2B,#9E3B21)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:48,borderRadius:18,marginLeft:32,position:'relative',overflow:'hidden'}}>
+          <div style={{position:'absolute',inset:0,background:'repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,.02) 30px,rgba(255,255,255,.02) 60px)'}}/>
+          <div style={{position:'relative',textAlign:'center'}}>
+            <div style={{color:'#E8B84B',fontWeight:900,fontSize:14,letterSpacing:3,marginBottom:16}}>MEATHUB</div>
+            <div style={{color:'#fff',fontWeight:900,fontSize:36,lineHeight:1.2,marginBottom:12}}>בשר פרימיום<br/>ישר מהיבואן</div>
+            <div style={{color:'rgba(255,255,255,.7)',fontSize:15,marginBottom:32}}>חוסכים 40–60% ביחד</div>
+            {PRODUCTS.slice(0,4).map((p,i)=>(
+              <div key={p.id} style={{display:'flex',alignItems:'center',gap:12,background:'rgba(255,255,255,.08)',borderRadius:12,padding:'10px 16px',marginBottom:8,textAlign:'right'}}>
+                <div style={{width:36,height:36,borderRadius:8,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0,display:'flex',alignItems:'flex-end',padding:2}}><GradeBadge grade={p.grade} size="sm"/></div>
+                <div style={{flex:1}}><div style={{color:'#fff',fontWeight:700,fontSize:13}}>{p.name}</div><div style={{color:'rgba(255,255,255,.6)',fontSize:11}}>₪{p.priceGroup} לק"ג</div></div>
+                <div style={{color:'#E8B84B',fontWeight:800,fontSize:13}}>-{Math.round((1-p.priceGroup/p.priceRetail)*100)}%</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      <div style={{width:isDesktop?400:'100%',flexShrink:0,display:'flex',flexDirection:'column'}}>
+        {!isDesktop&&<div style={{background:'linear-gradient(160deg,#C94B2B,#9E3B21)',padding:'48px 24px 32px',textAlign:'center'}}>
+          <div style={{color:'#E8B84B',fontWeight:900,fontSize:12,letterSpacing:2,marginBottom:8}}>MEATHUB</div>
+          <div style={{color:'#fff',fontWeight:900,fontSize:24,marginBottom:6}}>{mode==='login'?'ברוך השב!':'הצטרף'}</div>
+          <div style={{color:'rgba(255,255,255,.7)',fontSize:13}}>בשר פרימיום ישר מהיבואן</div>
+        </div>}
+        <div style={{flex:1,padding:isDesktop?'32px 0 32px 0':'28px 24px',display:'flex',flexDirection:'column',justifyContent:'center'}}>
+          {isDesktop&&<div style={{fontWeight:900,fontSize:24,marginBottom:24}}>{mode==='login'?'כניסה לחשבון':'יצירת חשבון'}</div>}
+          <button onClick={()=>{setLoading(true);setTimeout(()=>{setLoading(false);onLogin({name:'משתמש Google',email:'user@gmail.com'});onNavigate('home');},1200);}} style={{width:'100%',height:50,borderRadius:14,border:'1px solid #E8DDD0',background:'#fff',display:'flex',alignItems:'center',justifyContent:'center',gap:10,cursor:'pointer',fontFamily:'var(--font)',fontWeight:700,fontSize:15,marginBottom:20,boxShadow:'0 2px 8px rgba(42,21,24,.06)'}}>
+            <Icon name="google" size={20}/>{mode==='login'?'כניסה עם Google':'הרשמה עם Google'}
+          </button>
+          <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:20}}><div style={{flex:1,height:1,background:'#E8DDD0'}}/><span style={{color:'#7A5A48',fontSize:12}}>או עם אימייל</span><div style={{flex:1,height:1,background:'#E8DDD0'}}/></div>
+          {mode==='register'&&<input value={name} onChange={e=>setName(e.target.value)} placeholder="שם מלא" style={inp}/>}
+          <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="אימייל" type="email" style={{...inp,direction:'ltr',textAlign:'left'}}/>
+          <input value={pw} onChange={e=>setPw(e.target.value)} placeholder="סיסמה" type="password" style={{...inp,direction:'ltr',textAlign:'left'}}/>
+          {err&&<div style={{color:'#C0392B',fontSize:12,marginBottom:10,padding:'8px 12px',background:'#FFF5F5',borderRadius:8}}>{err}</div>}
+          <Btn full size="lg" onClick={submit} disabled={loading} style={{marginBottom:14}}>{loading?'טוען...':mode==='login'?'התחבר':'צור חשבון'}</Btn>
+          <div style={{textAlign:'center',fontSize:13,color:'#7A5A48'}}>
+            {mode==='login'?'אין לך חשבון? ':'כבר יש לך חשבון? '}
+            <button onClick={()=>{setMode(mode==='login'?'register':'login');setErr('');}} style={{background:'none',border:'none',color:'#C94B2B',fontWeight:700,cursor:'pointer',fontFamily:'var(--font)',fontSize:13}}>{mode==='login'?'הירשם':'התחבר'}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─── DASHBOARD ────────────────────────────────────────────────────────────────
+const DashboardScreen = ({ onNavigate, user, bp }) => {
+  const [tab,setTab]=useState('active');
+  const isDesktop=bp==='desktop';
+  const displayName=user?.name||'משתמש';
+  const activeOrders=[{id:'o1',groupId:'g1',productId:'p1',qty:2},{id:'o2',groupId:'g2',productId:'p2',qty:1}];
+  const pastOrders=[{id:'o3',productId:'p3',qty:3,date:'28.4.25',total:267},{id:'o4',productId:'p4',qty:1.5,date:'12.4.25',total:208},{id:'o5',productId:'p5',qty:1,date:'3.4.25',total:280}];
+
+  const StatsBar = () => (
+    <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12,marginBottom:24}}>
+      {[{l:'הזמנות',v:5},{l:'ק"ג שנרכשו',v:'8.5'},{l:'חסכת',v:'₪820'}].map(s=>(
+        <div key={s.l} style={{background:'#fff',borderRadius:14,padding:'16px 12px',textAlign:'center',boxShadow:'var(--shadow-card)'}}>
+          <div style={{fontWeight:900,fontSize:22,color:'#C94B2B',marginBottom:4}}>{s.v}</div>
+          <div style={{fontSize:12,color:'#7A5A48'}}>{s.l}</div>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="fade-up">
+      {/* Profile header */}
+      <div style={{background:'linear-gradient(160deg,#1C1108,#9E3B21)',borderRadius:isDesktop?16:0,padding:isDesktop?'28px 28px 24px':'32px 20px 24px',marginBottom:24,position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',inset:0,background:'repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 80px)'}}/>
+        <div style={{position:'relative',display:'flex',alignItems:'center',gap:14}}>
+          <div style={{width:56,height:56,borderRadius:'50%',background:'linear-gradient(135deg,#C94B2B,#E8B84B)',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontWeight:900,fontSize:22,border:'2px solid rgba(255,255,255,.2)'}}>{displayName.charAt(0)}</div>
+          <div>
+            <div style={{color:'rgba(255,255,255,.6)',fontSize:12}}>שלום,</div>
+            <div style={{color:'#fff',fontWeight:800,fontSize:20}}>{displayName}</div>
+            {user?.email&&<div style={{color:'rgba(255,255,255,.5)',fontSize:12,marginTop:1}}>{user.email}</div>}
+          </div>
+        </div>
+      </div>
+
+      <div className="px-mobile">
+        <StatsBar/>
+
+        {/* Tabs */}
+        <div style={{display:'flex',background:'#fff',borderRadius:12,padding:4,marginBottom:20,boxShadow:'var(--shadow-card)'}}>
+          {[{k:'active',l:'הזמנות פעילות'},{k:'history',l:'היסטוריה'},{k:'qr',l:'QR איסוף'}].map(t=>(
+            <button key={t.k} onClick={()=>setTab(t.k)} style={{flex:1,height:38,borderRadius:9,border:'none',background:tab===t.k?'#C94B2B':'none',color:tab===t.k?'#fff':'#7A5A48',fontWeight:tab===t.k?700:500,fontSize:13,cursor:'pointer',fontFamily:'var(--font)',transition:'all .2s'}}>{t.l}</button>
+          ))}
+        </div>
+
+        {tab==='active'&&(
+          <div style={{display:'grid',gridTemplateColumns:isDesktop?'repeat(2,1fr)':'1fr',gap:12}}>
+            {activeOrders.map(o=>{
+              const p=PRODUCTS.find(pr=>pr.id===o.productId),g=GROUPS.find(gr=>gr.id===o.groupId);if(!p||!g)return null;
+              return (
+                <div key={o.id} onClick={()=>onNavigate('group',{groupId:g.id})} style={{background:'#fff',borderRadius:16,overflow:'hidden',boxShadow:'var(--shadow-card)',cursor:'pointer'}}>
+                  <div style={{height:4,background:'linear-gradient(90deg,#C94B2B,#E06038)'}}/>
+                  <div style={{padding:16}}>
+                    <div style={{display:'flex',gap:12,marginBottom:12}}>
+                      <div style={{width:48,height:48,borderRadius:10,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0,display:'flex',alignItems:'flex-end',padding:4}}><GradeBadge grade={p.grade} size="sm"/></div>
+                      <div style={{flex:1}}><div style={{fontWeight:700,fontSize:14,marginBottom:2}}>{p.name}</div><div style={{fontSize:11,color:'#7A5A48',display:'flex',alignItems:'center',gap:5}}><div style={{width:6,height:6,borderRadius:'50%',background:'#C94B2B',animation:'pulse 1.5s infinite'}}/>מחכה לסגירת קבוצה</div></div>
+                      <CountdownTimer endsAt={g.endsAt} style={{transform:'scale(.82)',transformOrigin:'left center'}}/>
+                    </div>
+                    <LiveProgressBar filled={g.filledKg} total={g.totalKg}/>
+                    <div style={{display:'flex',justifyContent:'space-between',marginTop:10}}><span style={{fontSize:12,color:'#7A5A48'}}>{o.qty} ק"ג · {g.location}</span><span style={{fontWeight:800,fontSize:14,color:'#C94B2B'}}>₪{(p.priceGroup*o.qty).toFixed(0)}</span></div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {tab==='history'&&(
+          <div style={{display:'grid',gridTemplateColumns:isDesktop?'repeat(2,1fr)':'1fr',gap:10}}>
+            {pastOrders.map(o=>{
+              const p=PRODUCTS.find(pr=>pr.id===o.productId);if(!p)return null;
+              return <div key={o.id} style={{background:'#fff',borderRadius:14,padding:14,boxShadow:'var(--shadow-card)',display:'flex',gap:12}}>
+                <div style={{width:48,height:48,borderRadius:10,background:`linear-gradient(135deg,${p.color1},${p.color2})`,flexShrink:0}}/>
+                <div style={{flex:1}}><div style={{fontWeight:700,fontSize:13}}>{p.name}</div><div style={{fontSize:11,color:'#7A5A48',marginTop:2}}>{o.qty} ק"ג · {o.date}</div></div>
+                <div style={{textAlign:'left'}}><div style={{fontWeight:800,fontSize:14}}>₪{o.total}</div><div style={{background:'#F0FFF4',color:'#2D6A3E',fontSize:10,fontWeight:700,padding:'2px 6px',borderRadius:6,marginTop:4}}>נאסף</div></div>
+              </div>;
+            })}
+          </div>
+        )}
+
+        {tab==='qr'&&(
+          <div style={{display:'grid',gridTemplateColumns:isDesktop?'repeat(2,1fr)':'1fr',gap:12}}>
+            {activeOrders.map(o=>{
+              const p=PRODUCTS.find(pr=>pr.id===o.productId),g=GROUPS.find(gr=>gr.id===o.groupId);if(!p||!g)return null;
+              return <div key={o.id} style={{background:'#EDE3D6',borderRadius:16,padding:20,textAlign:'center',border:'2px dashed #C94B2B'}}>
+                <div style={{fontWeight:700,fontSize:14,marginBottom:4}}>{p.name}</div>
+                <div style={{fontSize:12,color:'#7A5A48',marginBottom:16}}>{g.location} · {g.pickup}</div>
+                <div style={{background:'#fff',borderRadius:12,padding:16,display:'inline-block',marginBottom:12}}><Icon name="qr" size={72} color="#1C1108"/></div>
+                <div style={{fontSize:11,color:'#7A5A48',fontWeight:600}}>הצג QR זה בנקודת האיסוף</div>
+                <div style={{fontSize:12,fontWeight:800,color:'#C94B2B',marginTop:6,letterSpacing:2}}>#{o.id.toUpperCase()}-MH</div>
+              </div>;
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ─── MAIN APP ─────────────────────────────────────────────────────────────────
+const App = () => {
+  const bp = useBreakpoint();
+  const isMobile = bp==='mobile';
+  const [screen,setScreen]=useState('home');
+  const [params,setParams]=useState({});
+  const [cart,setCart]=useState([]);
+  const [user,setUser]=useState(null);
+  const [key,setKey]=useState(0);
+
+  useEffect(()=>{
+    try{const s=localStorage.getItem('meathub_v2');if(s){const {sc,ca,us}=JSON.parse(s);if(sc)setScreen(sc);if(ca)setCart(ca);if(us)setUser(us);}}catch(e){}
+  },[]);
+  useEffect(()=>{try{localStorage.setItem('meathub_v2',JSON.stringify({sc:screen,ca:cart,us:user}));}catch(e){};},[screen,cart,user]);
+
+  const nav=useCallback((to,p={})=>{setScreen(to);setParams(p);setKey(k=>k+1);},[]);
+  const addToCart=useCallback(item=>setCart(c=>{const ex=c.find(i=>i.groupId===item.groupId);return ex?c.map(i=>i.groupId===item.groupId?{...i,qty:item.qty}:i):[...c,item];}),[]);
+  const removeFromCart=useCallback(gid=>setCart(c=>c.filter(i=>i.groupId!==gid)),[]);
+  const clearCart=useCallback(()=>setCart([]),[]);
+  const login=useCallback(u=>setUser(u),[]);
+
+  const activeNav=['home','catalog','groups','cart','profile'].includes(screen)?screen:
+    screen==='login'?'profile':screen==='group'?'catalog':'home';
+
+  const handleBottomNav=k=>nav(k==='profile'?(user?'profile':'login'):k);
+
+  const commonProps={onNavigate:nav,cart,bp};
+  const screens={
+    home:    <HomeScreen {...commonProps}/>,
+    catalog: <CatalogScreen {...commonProps}/>,
+    groups:  <GroupsScreen {...commonProps}/>,
+    group:   <GroupViewScreen {...commonProps} groupId={params.groupId||GROUPS[0].id} onAddToCart={addToCart}/>,
+    cart:    <CartScreen {...commonProps} onRemove={removeFromCart}/>,
+    checkout:<CheckoutScreen {...commonProps} onClearCart={clearCart}/>,
+    login:   <LoginScreen {...commonProps} onLogin={login}/>,
+    profile: <DashboardScreen {...commonProps} user={user}/>,
+  };
+
+  const hideNav=['checkout','login'].includes(screen);
+  const titles={home:'בית',catalog:'קטלוג נתחים',groups:'קבוצות',cart:'העגלה',checkout:'תשלום',profile:'פרופיל',login:'כניסה',group:'פרטי קבוצה'};
+
+  return (
+    <div className="app-root">
+      {/* Sidebar — tablet + desktop */}
+      {!isMobile&&<Sidebar active={activeNav} onNavigate={nav} cartCount={cart.length} user={user}/>}
+
+      {/* Topbar — tablet + desktop */}
+      {!isMobile&&!hideNav&&<Topbar onNavigate={nav} cartCount={cart.length} user={user} screen={screen}/>}
+
+      {/* Main content */}
+      <div className="main-content">
+        {/* Mobile topbar */}
+        {isMobile&&!hideNav&&screen!=='group'&&screen!=='login'&&screen!=='checkout'&&(
+          <div className="mobile-topbar">
+            {screen==='catalog'||screen==='cart'||screen==='profile'?
+              <div style={{flex:1,fontWeight:800,fontSize:18,color:'#1C1108'}}>{titles[screen]}</div>:
+              <div style={{flex:1}}><div style={{fontSize:10,color:'#7A5A48',fontWeight:600}}>MEATHUB</div><div style={{fontWeight:900,fontSize:18,color:'#1C1108',lineHeight:1}}>בשר פרימיום ישר מהיבואן</div></div>
+            }
+            <button onClick={()=>nav('cart')} style={{position:'relative',background:'#FAF5EE',border:'1px solid #E8DDD0',borderRadius:11,width:40,height:40,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',flexShrink:0}}>
+              <Icon name="cart" size={18} color="#1C1108"/>
+              {cart.length>0&&<div style={{position:'absolute',top:-4,left:-4,background:'#C94B2B',color:'#fff',fontSize:9,fontWeight:800,borderRadius:'50%',width:15,height:15,display:'flex',alignItems:'center',justifyContent:'center'}}>{cart.length}</div>}
+            </button>
+          </div>
+        )}
+        {/* Mobile group back bar */}
+        {isMobile&&screen==='group'&&(
+          <div className="mobile-topbar">
+            <button onClick={()=>nav('catalog')} style={{background:'none',border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:4,color:'#1C1108',fontFamily:'var(--font)',fontWeight:600,fontSize:14,padding:4}}><Icon name="back" size={20} color="#1C1108"/>חזרה</button>
+            <div style={{flex:1,textAlign:'center',fontWeight:800,fontSize:16}}>{PRODUCTS.find(p=>p.id===GROUPS.find(g=>g.id===(params.groupId||GROUPS[0].id))?.productId)?.name||''}</div>
+            <div style={{width:48}}/>
+          </div>
+        )}
+
+        <div className="content-inner" key={key}>
+          {screens[screen]||screens.home}
+        </div>
+      </div>
+
+      {/* Bottom nav — mobile */}
+      {isMobile&&!hideNav&&<BottomNav active={activeNav} onNavigate={handleBottomNav} cartCount={cart.length}/>}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
